@@ -6,9 +6,7 @@ import vm from 'node:vm';
 
 export async function loadCore(indexPath = 'index.html') {
   const html = await readFile(indexPath, 'utf8');
-  const m = html.match(/<script id="lab-core">
-([\s\S]*?)
-<\/script>/);
+  const m = html.match(/<script id="lab-core">\n([\s\S]*?)\n<\/script>/);
   if (!m) { throw new Error('lab-core script not found in ' + indexPath); }
   const context = vm.createContext({ console });
   vm.runInContext(m[1], context, { filename: 'lab-core.js' });
