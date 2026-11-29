@@ -314,8 +314,8 @@ def cmd_check(_args: argparse.Namespace) -> int:
                 elif media.suffix == ".gif":
                     need(kb <= 6144, f"{rel}: GIF too large ({kb} KB > 6144)")
                     if media.exists() and kb <= 6144:
-                        frames = [_frame_bytes(media, "eq(n\\\\,0)"), _frame_bytes(media, "eq(n\\\\,40)"),
-                                  _frame_bytes(media, "eq(n\\\\,80)")]
+                        frames = [_frame_bytes(media, "eq(n\\,0)"), _frame_bytes(media, "eq(n\\,40)"),
+                                  _frame_bytes(media, "eq(n\\,80)")]
                         hashs = [hashlib.md5(f).hexdigest() for f in frames if f]
                         need(len(hashs) >= 2 and len(set(hashs)) > 1, f"{rel}: GIF does not appear animated")
                         for f in frames:
