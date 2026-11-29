@@ -1,0 +1,35 @@
+{
+  "$comment": "Shared cross-validation positions for the JS core and the Python reference. `moves` are columns played from the empty board, starting with red (player 1); depth is plies for the tree agents; seed drives random/mcts; iterations is the mcts budget.",
+  "opening": {
+    "moves": [], "depth": 4, "eval": "combined", "seed": 7, "iterations": 300,
+    "$note": "empty board; the classic teaching case: every tree agent likes the centre"
+  },
+  "midgame": {
+    "moves": [3, 3, 2, 4, 4, 2, 2, 5], "depth": 4, "eval": "combined", "seed": 7, "iterations": 300,
+    "$note": "a quiet middle game; evaluation functions start to matter"
+  },
+  "win-now": {
+    "moves": [0, 6, 1, 6, 2, 5], "depth": 2, "eval": "window", "seed": 7, "iterations": 300,
+    "$note": "red owns 0,1,2 on the bottom row; dropping column 3 wins immediately, so every tree agent must take the win even though yellow also has three in column 6"
+  },
+  "must-block": {
+    "moves": [0, 3, 1, 3, 6, 3], "depth": 2, "eval": "window", "seed": 7, "iterations": 300,
+    "$note": "yellow has three in column 6? no — in column 3 (rows 5,4,3); red to move has no win and must drop on top of the yellow stack or lose"
+  },
+  "double-threat": {
+    "moves": [0, 6, 1, 6, 2, 5, 4, 0, 5, 2], "depth": 4, "eval": "combined", "seed": 7, "iterations": 300,
+    "$note": "red owns 0,1,2,4,5 on the bottom row; dropping column 3 completes two four-lines at once — exact search sees the fork, shallow evaluations may drift elsewhere"
+  },
+  "tall-column": {
+    "moves": [0, 1, 0, 1, 0, 1, 2, 2, 6, 5], "depth": 4, "eval": "aggressive", "seed": 11, "iterations": 400,
+    "$note": "columns 0 and 1 are nearly full; parity of remaining rows decides odd/even threats"
+  },
+  "almost-full": {
+    "moves": [0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 0, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6], "depth": 6, "eval": "combined", "seed": 3, "iterations": 400,
+    "$note": "33 stones, no four-in-a-row yet, nine empty cells; the remaining game is short enough for exact search at depth 6"
+  },
+  "scattered": {
+    "moves": [3, 2, 6, 0, 1, 4, 5, 3, 2, 0, 6, 1], "depth": 4, "eval": "center", "seed": 21, "iterations": 500,
+    "$note": "no immediate tactics; pure evaluation-comparison position for all six agents"
+  }
+}
